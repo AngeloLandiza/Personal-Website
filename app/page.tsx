@@ -1,11 +1,10 @@
 import { site, education } from "@/lib/site";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { Hero } from "@/components/sections/hero";
+import { Hero, Now } from "@/components/sections/hero";
+import { Work } from "@/components/sections/work";
 import { Experience } from "@/components/sections/experience";
-import { Projects } from "@/components/sections/projects";
-import { Skills } from "@/components/sections/skills";
-import { Education } from "@/components/sections/education";
+import { Background, Direction, HowIWork, MoreWork } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 
 const personSchema = {
@@ -32,12 +31,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
       <Nav />
-      <main className="mx-auto w-full max-w-3xl px-6">
+      <main>
         <Hero />
+        <Now />
+        <Work />
         <Experience />
-        <Projects />
-        <Skills />
-        <Education />
+        <HowIWork />
+        <Direction />
+        <MoreWork />
+        <Background />
         <Contact />
       </main>
       <Footer />

@@ -1,61 +1,51 @@
 import { experience } from "@/lib/site";
 import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
+import { SectionHeading, Tags } from "@/components/ui";
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 py-16 sm:py-20">
-      <Reveal>
-        <SectionHeading number="01" title="Experience" />
+    <section id="experience" className="wrap section flex flex-wrap gap-12">
+      <Reveal className="flex flex-[4_1_280px] flex-col gap-3">
+        <SectionHeading label="Experience">
+          Where I have <em>worked</em>
+        </SectionHeading>
+        <p className="mt-2 max-w-[36ch] text-muted">
+          Production AI systems at Morningstar. Before that, building and
+          teaching robotics with Chicago Public Schools.
+        </p>
       </Reveal>
-      <div className="space-y-14">
-        {experience.map((role, i) => (
-          <Reveal key={`${role.company}-${role.title}`} delay={i * 60}>
-            <article className="grid gap-3 sm:grid-cols-[11rem_1fr] sm:gap-8">
-              <p className="pt-0.5 font-mono text-sm text-faint">
-                {role.period}
-              </p>
-              <div>
-                <h3 className="text-base font-semibold text-foreground">
-                  {role.title}
-                  <span className="text-muted"> · </span>
-                  {role.companyUrl ? (
-                    <a
-                      href={role.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline text-accent"
-                    >
-                      {role.company}
-                    </a>
-                  ) : (
-                    <span className="text-foreground">{role.company}</span>
-                  )}
-                </h3>
-                <ul className="mt-4 space-y-2.5">
+      <div className="flex min-w-0 flex-[8_1_600px] flex-col">
+        {experience.map((role) => (
+          <Reveal key={`${role.company}-${role.period}`}>
+            <article className="rule-top flex flex-wrap gap-x-6 gap-y-2 py-8">
+              <p className="mono mt-1 flex-[0_0_150px] text-walnut">{role.period}</p>
+              <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
+                <div>
+                  <h3 className="heading-3">{role.title}</h3>
+                  <p className="mt-0.5 text-muted">
+                    {role.company} · {role.location}
+                    {role.note ? ` · ${role.note}` : ""}
+                  </p>
+                </div>
+                {role.stats ? (
+                  <dl
+                    className="grid gap-4"
+                    style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}
+                  >
+                    {role.stats.map((stat) => (
+                      <div key={stat.value} className="flex flex-col-reverse gap-1 rounded-md bg-raised p-4">
+                        <dt className="body-sm text-muted">{stat.label}</dt>
+                        <dd className="heading-2">{stat.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                <ul className="flex list-disc flex-col gap-2 pl-5">
                   {role.bullets.map((bullet) => (
-                    <li
-                      key={bullet.slice(0, 32)}
-                      className="flex gap-3 text-sm leading-relaxed text-muted"
-                    >
-                      <span
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                      {bullet}
-                    </li>
+                    <li key={bullet.slice(0, 32)}>{bullet}</li>
                   ))}
                 </ul>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {role.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-xs text-accent"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {role.stack ? <Tags items={role.stack} /> : null}
               </div>
             </article>
           </Reveal>

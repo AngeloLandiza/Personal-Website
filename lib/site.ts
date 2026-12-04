@@ -1,8 +1,13 @@
+/**
+ * Site content. Short, structured copy lives here; longer prose with inline
+ * links lives beside its markup in components/sections and app/work.
+ */
+
 export const site = {
   name: "Angelo Francis Landiza",
   shortName: "Angelo Landiza",
   role: "Software Engineer",
-  tagline: "Software engineer building AI-powered systems",
+  tagline: "Mapping, autonomy and applied AI",
   location: "Chicago, IL",
   email: "angelofrancislandiza@gmail.com",
   github: "https://github.com/AngeloLandiza",
@@ -11,228 +16,230 @@ export const site = {
   // Custom domain (used for SEO metadata, sitemap, and robots).
   url: "https://alandiza.tech",
   description:
-    "Software Engineer Intern at Morningstar building LLM-powered rule pipelines, full-stack RAG platforms, and auto-scaling AWS infrastructure. Data Science student at the University of Illinois Chicago.",
+    "Angelo Landiza builds mapping and robot-autonomy software and ships AI systems at Morningstar. Data Science student at the University of Illinois Chicago, building with Claude Code and AI agents.",
 };
 
-export const hero = {
-  intro: [
-    `I'm a Software Engineer Intern at Morningstar, where I build full-stack
-    RAG platforms, auto-scaling AWS infrastructure, and LLM pipelines — including
-    the production rewrite of an AI rule builder that turns analysts'
-    plain-English data-quality rules into executable configs.`,
-    `I study Data Science with a Computer Science concentration and a
-    Management Information Systems minor at the University of Illinois
-    Chicago — and I've been shipping software since my
-    FRC robotics days, from reinforcement-learning robots to production
-    document-extraction pipelines.`,
+export const now = {
+  label: "Now · Dec 2026",
+  items: [
+    {
+      title: "Replay Room",
+      text: "My entry for the PICO Space Program hackathon, due Feb 1, 2027.",
+    },
+    {
+      title: "Morningstar",
+      text: "Shipping AI platform features alongside a full course load.",
+    },
+    {
+      title: "Lunabotics",
+      text: "Mapping and obstacle detection for a lunar excavation rover.",
+    },
   ],
 };
 
+export type Stat = { value: string; label: string };
+
 export type Role = {
   company: string;
-  companyUrl?: string;
   title: string;
   period: string;
   location: string;
+  note?: string;
+  stats?: Stat[];
   bullets: string[];
-  stack: string[];
+  stack?: string[];
 };
 
 export const experience: Role[] = [
   {
     company: "Morningstar",
-    companyUrl: "https://www.morningstar.com",
-    title: "Software Engineer Intern",
-    period: "Mar 2026 — Present",
-    location: "Chicago, IL",
-    bullets: [
-      "Own the production v2 rewrite of the team's AI rule builder, which turns analysts' plain-English data-quality rules into executable rule configs through a five-stage pipeline: the LLM only proposes structure, gated by verbatim evidence grounding, registry type-checks, deterministic compilation, and human resolution of ambiguous datapoints.",
-      "Built its evaluation harness, grading LLM output by semantic equivalence to hand-parsed ground truth and requiring refusal on underspecified prompts, with per-call cost accounting and SSM-backed secrets handling.",
-      "Architected auto-scaling AWS infrastructure (CDK, Fargate, ALB) for a full-stack RAG chatbot, with DynamoDB powering real-time user sessions and low-latency LLM context retrieval.",
-      "Ship UI features and REST APIs for Illume 2.0, a modular RAG document-extraction platform serving 2,000+ non-technical users across 5 global offices.",
-      "Cut data-collection turnaround from a ~5-week manual JSON build-and-test cycle to under a minute with UI-driven pipeline configuration, across 1,000+ financial documents per workflow.",
-      "Co-developed a proposed investment-quality metric and built its prototype — presented to the CEO, CTO, and senior leadership, now in company-wide research for implementation.",
-      "Engineered the core logic of a regression-testing suite (CDK + SQS) that batch-queues pipeline runs and computes recall and F1 across variants to drive improvements.",
-      "Built and debugged Harness CI/CD pipelines deploying to Kubernetes for staging and production releases, and a New Relic performance dashboard for Illume Studio tracking p50/p95 page load, API latency and failure rate, and JS errors.",
-      "Retained for a fall-term extension, shipping platform features alongside a full course load.",
+    title: "Software engineer intern",
+    period: "Mar 2026 — now",
+    location: "Chicago",
+    note: "extended through the fall term",
+    stats: [
+      {
+        value: "Under a minute",
+        label: "for a data-collection cycle that took about five weeks",
+      },
+      {
+        value: "2,000+ users",
+        label: "on the platform I ship features for, in 5 offices",
+      },
+      {
+        value: "CEO and CTO",
+        label: "saw the metric prototype I co-built",
+      },
     ],
-    stack: [
-      "Python",
-      "TypeScript",
-      "AWS CDK",
-      "DynamoDB",
-      "ECS Fargate",
-      "Kubernetes",
-      "RAG · LLM",
-      "New Relic",
+    bullets: [
+      "Own the v2 rewrite of the team’s AI rule builder. Analysts write a data-quality rule in plain English and a five-stage pipeline turns it into an executable config. The LLM only proposes structure; evidence grounding, type checks and a deterministic compiler do the rest.",
+      "Built its evaluation harness, which grades output by semantic equivalence to hand-parsed ground truth and requires a refusal on underspecified prompts.",
+      "Cut a manual JSON build-and-test cycle of about five weeks to under a minute with UI-driven pipeline configuration, across 1,000+ financial documents per workflow.",
+      "Ship UI features and REST APIs for Illume 2.0, a RAG document-extraction platform serving 2,000+ non-technical users across 5 global offices.",
+      "Architected auto-scaling AWS infrastructure (CDK, Fargate, ALB, DynamoDB) for a full-stack RAG chatbot, and the core of a regression suite that computes recall and F1 across pipeline variants.",
+    ],
+    stack: ["Python", "TypeScript", "AWS CDK", "ECS Fargate", "Kubernetes", "RAG"],
+  },
+  {
+    company: "CPS Office of Computer Science",
+    title: "Lead summer robotics programming intern",
+    period: "Jun — Jul 2025",
+    location: "Chicago",
+    bullets: [
+      "Directed a high-school robotics internship, assigning 17 students to projects that improved FRC and FTC robot performance.",
+      "Developed the curriculum: robotics programming, computer vision and autonomous navigation.",
     ],
   },
   {
     company: "CPS Office of Computer Science",
-    title: "Lead Summer Robotics Programming Intern",
-    period: "Jun 2025 — Jul 2025",
-    location: "Chicago, IL",
-    bullets: [
-      "Directed a high-school robotics internship, assigning 17 students to projects optimizing FRC and FTC robot performance.",
-      "Developed curriculum covering robotics programming, computer vision, and autonomous navigation.",
-    ],
-    stack: ["Java", "Python", "OpenCV", "WPILib"],
-  },
-  {
-    company: "CPS Office of Computer Science",
-    title: "Summer Robotics Programming Intern",
+    title: "Summer robotics programming intern",
     period: "Jun 2023 — Jul 2024",
-    location: "Chicago, IL",
+    location: "Chicago",
     bullets: [
-      "Built Java software with the WPILib framework for an autonomous swerve-drive FRC robot.",
-      "Implemented a random maze generator and applied the A* algorithm to find optimal solutions.",
-      "Constructed a neural network from scratch in Python.",
+      "Built Java software with WPILib for an autonomous swerve-drive FRC robot.",
+      "Implemented a random maze generator solved with A*, and a neural network from scratch in Python.",
     ],
-    stack: ["Java", "WPILib", "Python"],
   },
 ];
 
-export type Project = {
+export type MoreWork = {
   title: string;
-  period: string;
   description: string;
-  highlights?: string[];
-  stack: string[];
-  link?: string;
-  linkLabel?: string;
+  meta: string;
+  href: string;
 };
 
-export const featuredProjects: Project[] = [
+export const moreWork: MoreWork[] = [
   {
-    title: "Revenue Segment Extraction Platform",
-    period: "2026",
+    title: "Ghostmap",
     description:
-      "Retrieval-augmented extraction system for annual-report and 10-K PDFs, built for Fitch in partnership with three finance students and presented to company representatives.",
-    highlights: [
-      "Parses PDFs deterministically, ranks revenue-relevant pages, and sends structured context to an LLM.",
-      "Validates every extracted row against strict Pydantic schemas behind an approval-gated analyst review flow.",
-      "Scales horizontally via ECS Fargate task parallelism, with CSV, XLSX, and audit-JSON export.",
-    ],
-    stack: ["Python", "LLM · RAG", "Pydantic", "Streamlit", "ECS Fargate"],
-    link: "https://github.com/AngeloLandiza/Revenue-Segment-Extraction-Platform",
+      "The first, cloud version of RoomMapper: an API on Vercel with Postgres, Cloud Storage and realtime mapping parties, plus a React and three.js dashboard",
+    meta: "2026",
+    href: "https://github.com/AngeloLandiza/ghostmap-backend",
   },
   {
-    title: "Fully Autonomous FRC Robot",
-    period: "2022 — 2024",
+    title: "T.A.U.I — train and Uber integration",
     description:
-      "Reinforcement-learning system for autonomous robot navigation on a competition swerve-drive robot.",
-    highlights: [
-      "Trained a PyTorch RL agent that achieved a sub-2-second average game-piece intake.",
-      "Engineered a custom OpenAI Gymnasium environment simulating robot dynamics and sensor data, with MuJoCo physics and PPO training.",
-    ],
-    stack: ["PyTorch", "Gymnasium", "MuJoCo", "Reinforcement Learning"],
-    link: "https://github.com/AngeloLandiza/FRCGameEnvRLProject",
+      "Entry in Uber’s 2023 Global Hackathon: multimodal routes that pair train lines with pre-filled Uber rides for the first and last mile",
+    meta: "2023",
+    href: "https://github.com/AngeloLandiza/T.A.U.I-Train-And-Uber-Integration",
   },
-  {
-    title: "T.A.U.I — Train & Uber Integration",
-    period: "2023",
-    description:
-      "Submission to Uber's 2023 Global Hackathon: a web app that plans multimodal routes by pairing train lines with Uber rides.",
-    highlights: [
-      "Finds the most convenient stations for origin and destination, then plans the route with the Google Maps API.",
-      "Generates pre-filled Uber deep links for the first- and last-mile legs — no manual destination entry.",
-    ],
-    stack: ["Python", "Flask", "Google Maps API", "JavaScript"],
-    link: "https://github.com/AngeloLandiza/T.A.U.I-Train-And-Uber-Integration",
-  },
-  {
-    title: "Retail Arbitrage Scraper",
-    period: "2025",
-    description:
-      "Locally-run, API-key-free tool that finds profitable retail arbitrage opportunities across major retailers.",
-    highlights: [
-      "Scrapes clearance listings from Walmart, Target, and Walgreens with Playwright browser automation.",
-      "Matches items against Amazon pricing with price-aware heuristics, then scores ROI with rule-based buy/review/avoid recommendations.",
-    ],
-    stack: ["Node.js", "Express", "Playwright", "SQLite"],
-    link: "https://github.com/AngeloLandiza/Retail-Arb-Scraper",
-  },
-];
-
-export const roboticsProjects: Project[] = [
   {
     title: "AutoPID",
-    period: "Python",
     description:
-      "Automated PID-tuning lab comparing genetic algorithms, reinforcement learning, and heuristic methods against simulated motors.",
-    stack: [],
-    link: "https://github.com/AngeloLandiza/AutoPID",
+      "Automated PID tuning lab comparing genetic algorithms, reinforcement learning and heuristics on simulated motors",
+    meta: "Python",
+    href: "https://github.com/AngeloLandiza/AutoPID",
   },
   {
     title: "FTCYOLOV8",
-    period: "Python",
     description:
-      "YOLOv8 object-detection training pipeline for FTC game elements, exported to TFLite and ONNX for on-robot inference.",
-    stack: [],
-    link: "https://github.com/AngeloLandiza/FTCYOLOV8",
+      "YOLOv8 training pipeline for FTC game elements, exported to TFLite and ONNX for on-robot inference",
+    meta: "Python",
+    href: "https://github.com/AngeloLandiza/FTCYOLOV8",
   },
   {
-    title: "LIDARswerveRL",
-    period: "Python",
+    title: "Retail arbitrage scraper",
     description:
-      "LIDAR-driven swerve-drive reinforcement-learning experiments, including multi-agent training environments.",
-    stack: [],
-    link: "https://github.com/AngeloLandiza/LIDARswerveRL",
-  },
-  {
-    title: "4787 SwerveBase",
-    period: "Java",
-    description:
-      "Competition swerve drivetrain codebase for FRC Team 4787 Axiom, built on WPILib.",
-    stack: [],
-    link: "https://github.com/AngeloLandiza/4787SwerveBase",
-  },
-];
-
-export const skills: { label: string; items: string[] }[] = [
-  {
-    label: "Languages",
-    items: ["Python", "TypeScript", "Java", "C/C++", "C#", "Lua"],
-  },
-  {
-    label: "Frameworks & Libraries",
-    items: ["AWS CDK", "PyTorch", "TensorFlow", "OpenCV", "WPILib", "React", "Next.js"],
-  },
-  {
-    label: "Cloud & Infrastructure",
-    items: ["AWS", "DynamoDB", "S3", "SQS", "ECS", "ECR", "ALB", "Kubernetes"],
-  },
-  {
-    label: "Tools",
-    items: ["Git", "Jira", "Bitbucket", "Harness", "New Relic", "Postman"],
-  },
-  {
-    label: "Architectures & Methods",
-    items: ["REST APIs", "RAG", "CI/CD", "Agile (Scrum)"],
+      "A local tool that scrapes clearance listings with Playwright and scores each one by resale ROI",
+    meta: "Node.js",
+    href: "https://github.com/AngeloLandiza/Retail-Arb-Scraper",
   },
 ];
 
 export const education = {
   school: "University of Illinois Chicago",
   degree:
-    "B.S. in Data Science, Computer Science concentration · Minor in Management Information Systems",
+    "B.S. in Data Science with a Computer Science concentration. Minor in Management Information Systems.",
   period: "Expected May 2028",
-  location: "Chicago, IL",
 };
 
-export const leadership = {
-  org: "High School FRC Programming Team",
-  title: "Team Lead & Mentor",
-  period: "2022 — 2025",
-  bullets: [
-    "Mentored 12 programmers on project protocols and best practices, managing code contributions through Git and in-person reviews.",
-    "Developed simulations for fully autonomous and semi-autonomous FRC swerve-drive systems.",
+export const background = [
+  {
+    period: education.period,
+    title: education.school,
+    text: education.degree,
+  },
+  {
+    period: "2022 — 2025",
+    title: "Programming lead and mentor",
+    text: "FRC Team 4787 Axiom. Mentored 12 programmers, ran code review through Git and in person, and built swerve-drive simulations.",
+  },
+  {
+    period: "2026",
+    title: "FIRST volunteer",
+    text: "Lead queuer at the FIRST Tech Challenge Chicago Meet 1 (Northside), directing the queuing team.",
+  },
+];
+
+export const coursework = {
+  groups: [
+    {
+      label: "AI and machine learning",
+      items: ["CS 411 · Artificial intelligence", "CS 412 · Machine learning"],
+      note: "Planned for spring 2027: introduction to robotics and AI agent engineering.",
+    },
+    {
+      label: "Math and statistics",
+      items: [
+        "MATH 210 · Calculus III",
+        "Linear algebra",
+        "CS 151 · Discrete math",
+        "IE 342 · Probability and statistics",
+        "STAT 382 · Statistical methods",
+        "STAT 481 · Applied statistics",
+        "IDS 435 · Optimization",
+      ],
+    },
+    {
+      label: "Computer science",
+      items: [
+        "CS 251 · Data structures",
+        "CS 342 · Software design",
+        "CS 211 · Programming practicum",
+      ],
+    },
   ],
 };
 
-export const contact = {
-  heading: "Get in touch",
-  body: `I'm always happy to talk about software engineering, AI systems,
-  robotics, or opportunities to build something great together. The fastest
-  way to reach me is email.`,
-};
+export const tools: { label: string; items: string[] }[] = [
+  {
+    label: "Building with AI",
+    items: [
+      "Claude Code",
+      "Agent orchestration",
+      "Cursor",
+      "GitHub Copilot",
+      "RAG",
+      "LLM evaluation",
+    ],
+  },
+  {
+    label: "Robotics and mapping",
+    items: ["ROS 2", "RTAB-Map", "RealSense", "ARKit", "OpenCV", "WPILib", "PathPlanner"],
+  },
+  {
+    label: "Machine learning",
+    items: ["PyTorch", "TensorFlow", "Gymnasium", "MuJoCo", "YOLOv8", "Model quantization"],
+  },
+  {
+    label: "Languages and infrastructure",
+    items: [
+      "Python",
+      "TypeScript",
+      "Java",
+      "C/C++",
+      "AWS CDK",
+      "DynamoDB",
+      "Kubernetes",
+      "CI/CD",
+    ],
+  },
+];
+
+/** Case studies, in reading order. Each links to the next. */
+export const caseStudies = [
+  { slug: "replay-room", title: "Replay Room" },
+  { slug: "lunabotics", title: "Mapping a lunar arena with one depth camera" },
+  { slug: "axiom-4787", title: "A competition robot, then its autonomy" },
+] as const;

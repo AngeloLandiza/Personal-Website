@@ -1,9 +1,9 @@
-# angelolandiza.com — Personal Website
+# alandiza.tech — Personal Website
 
-Minimal, professional portfolio site for Angelo Francis Landiza. Built with
-Next.js (App Router), Tailwind CSS v4, and TypeScript. Dark/light theme with
-system-preference default, smooth scroll reveals, and zero runtime
-dependencies beyond React.
+Portfolio site for Angelo Francis Landiza: a home page and three case studies.
+Built with Next.js (App Router), Tailwind CSS v4, and TypeScript, in the
+Hearth design system's Evening theme (dark only). Fonts are self-hosted through
+`@fontsource`, so the build needs no network access to Google Fonts.
 
 ## Local development
 
@@ -15,9 +15,19 @@ npm run build    # production build
 
 ## Editing content
 
-All site content lives in **`lib/site.ts`** — contact links, hero copy,
-experience bullets, projects, skills, education. Edit that one file and the
-whole site updates; no component changes needed.
+Short, structured content lives in **`lib/site.ts`**: contact links, the
+"Now" strip, experience, the smaller projects, education, coursework and tools.
+Longer prose with inline links sits beside its markup:
+
+- home page sections in `components/sections/`
+- case studies in `app/work/<slug>/page.tsx`
+
+To add a case study, add it to `caseStudies` in `lib/site.ts` (that feeds the
+sitemap and the "next case study" link), create its page under `app/work/`,
+and put its images in `public/work/`.
+
+Colours, type, radii, shadows and motion are Hearth tokens, declared once in
+`app/globals.css` under `@theme`.
 
 The resume served at `/Angelo-Landiza-Resume.pdf` is `public/Angelo-Landiza-Resume.pdf`.
 Replace that file to update it (the copy on the site intentionally omits the
@@ -45,8 +55,11 @@ phone number).
 ## Structure
 
 ```
-app/            layout, page, global styles, OG image, sitemap, robots
-components/     nav, theme toggle, scroll reveal, section components
-lib/site.ts     all site content
+app/            layout, home page, global styles, OG image, sitemap, robots
+app/work/       one folder per case study
+components/     nav, footer, scroll reveal, case-study layout, diagrams
+components/sections/   home page sections
+lib/site.ts     structured site content
 public/         resume PDF
+public/work/    case-study images
 ```

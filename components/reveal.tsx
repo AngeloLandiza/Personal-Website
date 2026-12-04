@@ -9,6 +9,10 @@ type RevealProps = {
   className?: string;
 };
 
+/**
+ * Rise, un-blur and fade in once on scroll. Use only below the fold: content
+ * above it should be complete at rest.
+ */
 export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -23,7 +27,7 @@ export function Reveal({ children, delay = 0, className = "" }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
